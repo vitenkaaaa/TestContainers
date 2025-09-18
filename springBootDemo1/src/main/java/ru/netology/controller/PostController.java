@@ -1,0 +1,60 @@
+package ru.netology.controller;
+
+
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.web.bind.annotation.*;
+import ru.netology.Authorities;
+import ru.netology.model.Post;
+import ru.netology.profile.SystemProfile;
+import ru.netology.service.PostService;
+
+import java.io.BufferedReader;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/posts")
+public class PostController {
+    private final PostService service;
+    private final SystemProfile profile;
+
+    public PostController(PostService service, SystemProfile profile) {
+        this.service = service;
+        this.profile = profile;
+    }
+
+    @GetMapping
+    public List<Post> all(HttpServletResponse resp) {
+        return service.all();
+    }
+
+    @GetMapping("/{id}")
+    public Post getById(@PathVariable long id, HttpServletResponse resp) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    public Post save(@RequestBody Post post) {
+        return service.save(post);
+    }
+
+    @DeleteMapping("/{id}")
+    public void removeById(@PathVariable long id, HttpServletResponse resp) {
+        service.removeById(id);
+    }
+
+
+    @GetMapping("profile")
+    public String getProfile() {
+        return profile.getProfile();
+    }
+
+    @GetMapping("/authorize")
+    public List<Authorities> getAuthorities(@RequestParam("user") String user, @RequestParam("password") String password) {
+        return service.getAuthorities(user, password);
+    }
+
+    public void save(BufferedReader reader, HttpServletResponse resp) {
+
+    }
+}
+

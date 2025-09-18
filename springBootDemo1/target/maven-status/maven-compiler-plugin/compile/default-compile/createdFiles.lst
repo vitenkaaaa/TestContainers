@@ -1,0 +1,16 @@
+ru\netology\profile\ProfileController.class
+ru\netology\profile\SystemProfile.class
+ru\netology\exception\UnauthorizedUser.class
+ru\netology\Config\AppConfig.class
+ru\netology\exception\InvalidCredentials.class
+ru\netology\Handler\GlobalExceptionHandler.class
+ru\netology\repository\PostRepository.class
+ru\netology\Authorities.class
+ru\netology\profile\ProductionProfile.class
+ru\netology\profile\DevProfile.class
+ru\netology\controller\PostController.class
+ru\netology\exception\NotFoundException.class
+ru\netology\servlet\MainServlet.class
+ru\netology\model\Post.class
+ru\netology\SpringBootDemoApplication.class
+ru\netology\service\PostService.class
